@@ -7,6 +7,11 @@ namespace RestoranApp.DAL.Models
 		public int Price { get; set; }
 		public string Category { get; set; } = null!;
 
+        public List<OrderItem>  orderItems{ get; set; }
+        public MenuItem()
+        {
+            orderItems = new List<OrderItem>();
+        }
     }
 }
 

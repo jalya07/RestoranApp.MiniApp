@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.PL", "RestoranA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.DAL", "RestoranApp.DAL\RestoranApp.DAL.csproj", "{909832CD-7FA3-46E4-8FC0-256383B1E381}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.DLL", "RestoranApp.DLL\RestoranApp.DLL.csproj", "{FEB75C54-7BD9-4217-B034-F11445AB6537}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.BLL", "RestoranApp.DLL\RestoranApp.BLL.csproj", "{FEB75C54-7BD9-4217-B034-F11445AB6537}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
