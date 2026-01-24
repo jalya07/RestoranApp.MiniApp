@@ -1,0 +1,10 @@
+﻿using System;
+namespace RestoranApp.DAL.Models
+{
+	public class BaseEntity
+	{
+		public int Id { get; set; }
+
+	}
+}
+
