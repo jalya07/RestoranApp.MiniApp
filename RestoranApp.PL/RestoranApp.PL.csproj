@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RestoranApp.DLL\RestoranApp.DLL.csproj" />
+    <!-- Fix project reference: point to the actual BLL csproj file name -->
+    <ProjectReference Include="..\RestoranApp.DLL\RestoranApp.BLL.csproj" />
   </ItemGroup>
 </Project>

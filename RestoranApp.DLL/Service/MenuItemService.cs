@@ -1,13 +1,14 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore;
 using RestoranApp.BLL.Dtos.MenuItemDto;
+using RestoranApp.BLL.Interface;
 using RestoranApp.BLL.Profiles;
 using RestoranApp.DAL.Data;
 using RestoranApp.DAL.Models;
 
 namespace RestoranApp.BLL.Service
 {
-    public class MenuItemService
+    public class MenuItemService: IMenuItemService
     {
         private readonly RestoranAppDbContext restoranAppDbContext;
 
@@ -51,17 +52,28 @@ namespace RestoranApp.BLL.Service
             restoranAppDbContext.menuItems.Add(menuItem);
             await restoranAppDbContext.SaveChangesAsync();
         }
+        public MenuItemReturnDto GetMenuItemByName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new Exception("Menu item name cannot be empty");
+
+            var menuItem = restoranAppDbContext.menuItems
+                .FirstOrDefault(d => d.Name.Equals(name));
+            if (menuItem == null)
+                throw new Exception($"MenuItem with name '{name}' not found");
+            return MenuItemMapper.ToMenuItemReturnDto(menuItem);
+        }
 
         public async Task<MenuItemReturnDto> GetMenuItemByNameAsync(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new Exception("Menu item name cannot be empty.");
+                throw new Exception("Menu item name cannot be empty");
 
             var menuItem = await restoranAppDbContext.menuItems
                 .FirstOrDefaultAsync(d => d.Name.Equals(name));
 
             if (menuItem == null)
-                throw new Exception($"MenuItem with name '{name}' not found.");
+                throw new Exception($"MenuItem with name '{name}' not found");
 
             return MenuItemMapper.ToMenuItemReturnDto(menuItem);
         }
@@ -69,7 +81,7 @@ namespace RestoranApp.BLL.Service
         public List<MenuItemReturnDto> GetMenuItemsByCategory(string category)
         {
             if (string.IsNullOrWhiteSpace(category))
-                throw new Exception("Category cannot be empty.");
+                throw new Exception("Category cannot be empty");
 
             return restoranAppDbContext.menuItems
                 .Where(m => m.Category.Equals(category))
@@ -80,7 +92,7 @@ namespace RestoranApp.BLL.Service
         public async Task<List<MenuItemReturnDto>> GetMenuItemsByCategoryAsync(string category)
         {
             if (string.IsNullOrWhiteSpace(category))
-                throw new Exception("Category cannot be empty.");
+                throw new Exception("Category cannot be empty");
 
             return await restoranAppDbContext.menuItems
                 .Where(m => m.Category.Equals(category))
@@ -88,56 +100,49 @@ namespace RestoranApp.BLL.Service
                 .ToListAsync();
         }
 
-        public List<MenuItemReturnDto> GetMenuItemsByPriceRange(int minPrice, int maxPrice)
+        public List<MenuItemReturnDto> GetMenuItemsByPrice(int price)
         {
-            if (minPrice < 0 || maxPrice < 0)
-                throw new Exception("Price cannot be negative.");
-
-            if (minPrice > maxPrice)
-                throw new Exception("Minimum price cannot be greater than maximum price.");
-
+            if(price<=0)
+                throw new Exception("Price cannot be negative or zero");
             return restoranAppDbContext.menuItems
-                .Where(m => m.Price >= minPrice && m.Price <= maxPrice)
-                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .Where((m => m.Price.Equals(price)))
+                .Select((m => MenuItemMapper.ToMenuItemReturnDto(m)))
                 .ToList();
         }
 
-        public async Task<List<MenuItemReturnDto>> GetMenuItemsByPriceRangeAsync(int minPrice, int maxPrice)
+        public async Task<List<MenuItemReturnDto>> GetMenuItemsByPriceAsync(int price)
         {
-            if (minPrice < 0 || maxPrice < 0)
-                throw new Exception("Price cannot be negative.");
-
-            if (minPrice > maxPrice)
-                throw new Exception("Minimum price cannot be greater than maximum price.");
-
+            if (price<=0)
+                throw new Exception("Price cannot be negative");
             return await restoranAppDbContext.menuItems
-                .Where(m => m.Price >= minPrice && m.Price <= maxPrice)
-                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .Where(m=>m.Price.Equals(price))
+                .Select((m => MenuItemMapper.ToMenuItemReturnDto(m)))
                 .ToListAsync();
         }
 
-        public List<MenuItemReturnDto> SearchMenuItems(string searchTerm)
+        public List<MenuItemReturnDto> GetMenuItemBySearch(string search)
         {
-            if (string.IsNullOrWhiteSpace(searchTerm))
-                throw new Exception("Search term cannot be empty.");
-
+            if(string.IsNullOrWhiteSpace(search))
+                throw new Exception("Search cannot be empty");
             return restoranAppDbContext.menuItems
-                .Where(m => m.Name.Contains(searchTerm) || m.Category.Contains(searchTerm))
-                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .Where(m => m.Name.Contains(search))
+                .Select(m=>MenuItemMapper.ToMenuItemReturnDto(m))
                 .ToList();
         }
 
-        public async Task<List<MenuItemReturnDto>> SearchMenuItemsAsync(string searchTerm)
+        public async Task<List<MenuItemReturnDto>> GetMenuItemBySearchAsync(string search)
         {
-            if (string.IsNullOrWhiteSpace(searchTerm))
-                throw new Exception("Search term cannot be empty.");
-
+            if(string.IsNullOrWhiteSpace(search))
+                throw new Exception("Search cannot be empty");
             return await restoranAppDbContext.menuItems
-                .Where(m => m.Name.Contains(searchTerm) || m.Category.Contains(searchTerm))
-                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .Where(m=>m.Name.Contains(search))
+                .Select(m=>MenuItemMapper.ToMenuItemReturnDto(m))
                 .ToListAsync();
         }
+        
+        
 
-       
     }
+
+   
 }

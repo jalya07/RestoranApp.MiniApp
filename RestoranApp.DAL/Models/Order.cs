@@ -7,10 +7,10 @@ namespace RestoranApp.DAL.Models
 		public DateTime Date { get; set; }
 
         
-        public List<OrderItem> orderItems { get; set; }
+        public List<OrderItem> OrderItems { get; set; }
         public Order()
         {
-            orderItems = new List<OrderItem>();
+            OrderItems = new List<OrderItem>();
         }
 
     }

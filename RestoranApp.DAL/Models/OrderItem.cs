@@ -9,7 +9,7 @@ namespace RestoranApp.DAL.Models
 		public MenuItem? MenuItem { get; set; }
 
         public int OrderId { get; set; }
-        public Order Order { get; set; }
+
+        public Order? Order { get; set; }
     }
 }
-

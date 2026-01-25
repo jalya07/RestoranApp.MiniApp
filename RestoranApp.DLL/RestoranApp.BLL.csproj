@@ -16,10 +16,7 @@
     <None Remove="Profiles\" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Service\" />
-    <Folder Include="Dtos\" />
     <Folder Include="Dtos\MenuItemDto\" />
-    <Folder Include="Profiles\" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.EntityFrameworkCore, Version=7.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60" />
