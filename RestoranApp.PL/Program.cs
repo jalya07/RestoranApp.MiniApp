@@ -53,7 +53,9 @@ namespace RestoranApp.PL
             Console.WriteLine("1. Show all menu items");
             Console.WriteLine("2. Add new menu item");
             Console.WriteLine("3. Delete menu item");
-            Console.WriteLine("4. Back");
+            Console.WriteLine("4. Categories management ");
+            Console.WriteLine("5.Prices management ");
+            Console.WriteLine("0. Back");
             Console.Write("Choice: ");
             var input = Console.ReadLine();
 
@@ -78,10 +80,12 @@ namespace RestoranApp.PL
         {
             Console.Clear();
             Console.WriteLine("Order management (placeholder)");
-            Console.WriteLine("1. Show all orders");
-            Console.WriteLine("2. Add new order");
-            Console.WriteLine("3. Delete order");
-            Console.WriteLine("4. Back");
+            Console.WriteLine("1. Add new order");
+            Console.WriteLine("2. Delete order");
+            Console.WriteLine("3. Show all orders (placeholder).");
+            Console.WriteLine("4. Date and time management ");
+            Console.WriteLine("");
+            Console.WriteLine("0. Back");
             Console.Write("Choice: ");
             var input = Console.ReadLine();
 

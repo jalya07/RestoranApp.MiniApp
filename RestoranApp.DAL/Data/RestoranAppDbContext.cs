@@ -13,14 +13,14 @@ namespace RestoranApp.DAL.Data
         public RestoranAppDbContext(DbContextOptions<RestoranAppDbContext> options)
        : base(options)
         {
-
+       
         }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    optionsBuilder.UseSqlServer("Server=localhost,1433;Database=RestoranApp;User Id=sa;Password=CodeWithArjun123;TrustServerCertificate=True;");
-        //    base.OnConfiguring(optionsBuilder);
-        //}
+        // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        // {
+        //     optionsBuilder.UseSqlServer("Server=localhost,1433;Database=RestoranApp;User Id=sa;Password=CodeWithArjun123;TrustServerCertificate=True;");
+        //     base.OnConfiguring(optionsBuilder);
+        // }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
