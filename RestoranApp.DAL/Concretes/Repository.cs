@@ -16,14 +16,24 @@ public class Repository<T>:IRepository<T> where T : BaseEntity
         this._restoranAppDbContext = _restoranAppDbContext;
         table = _restoranAppDbContext.Set<T>();
     }
-    public Task<T> GetByIdAsync(int id)
+    public async Task<T> GetByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        return await table.FindAsync(id);
     }
 
-    public Task<T> GetByIdAsync(bool isTracking = false, params string[] includes)
+    public async Task<T> GetByIdAsync(int id,bool isTracking = false, params string[] includes)
     {
-        throw new NotImplementedException();
+        var query = table.AsQueryable();
+        if (!isTracking)
+            query = query.AsNoTracking();
+        if (includes != null)
+        {
+            foreach (var includeProperty in includes)
+            {
+                query = query.Include(includeProperty);
+            }
+        }
+        return await query.FirstOrDefaultAsync(e=>e.Id==id);
     }
 
     public IQueryable<T> GetAll(Expression<Func<T, bool>> predicate = null)
@@ -74,13 +84,13 @@ public class Repository<T>:IRepository<T> where T : BaseEntity
         table.Remove(entity);
     }
 
-    public bool IsExistAsync(Expression<Func<T, bool>> predicate)
+    public async Task<bool> IsExistAsync(Expression<Func<T, bool>> predicate)
     {
-        throw new NotImplementedException();
+        return await table.AnyAsync(predicate);
     }
 
-    public Task SaveChangesAsync()
+    public async Task SaveChangesAsync()
     {
-        throw new NotImplementedException();
+        await _restoranAppDbContext.SaveChangesAsync();
     }
 }

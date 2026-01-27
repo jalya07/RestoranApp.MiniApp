@@ -1,7 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using RestoranApp.BLL.Service;
 using RestoranApp.DAL.Data;
 using RestoranApp.DAL.Models;
+using RestoranApp.PL.Presentation;
 
 namespace RestoranApp.PL
 {
@@ -9,11 +12,15 @@ namespace RestoranApp.PL
     {
         static void Main(string[] args)
         {
-            var serviceCollection = new ServiceCollection();
-            serviceCollection.AddDbContext<RestoranAppDbContext>(options =>
-            {
-                options.UseSqlServer("Server=localhost,1433;Database=RestoranApp;User Id=sa;Password=CodeWithArjun123;TrustServerCertificate=True;");
-            });
+            // var serviceCollection = new ServiceCollection();
+            // serviceCollection.AddDbContext<RestoranAppDbContext>(options =>
+            // {
+            //     options.UseSqlServer("Server=localhost,1433;Database=Rest" + "oranApp;User Id=sa;Password=CodeWithArjun123;TrustServerCertificate=True;");
+            // });
+
+            Console.WriteLine("Press Enter...");
+            Console.ReadLine();
+
             while (true)
             {
                 Console.Clear();
@@ -57,18 +64,21 @@ namespace RestoranApp.PL
             Console.WriteLine("5.Prices management ");
             Console.WriteLine("0. Back");
             Console.Write("Choice: ");
-            var input = Console.ReadLine();
 
-            switch (input)
+            var choise = Console.ReadLine();
+
+            switch (choise)
             {
                 case "1":
                     Console.WriteLine("Showing all menu items (placeholder).");
+                    MenuItemPresentation.ShowAllMenuItems();
                     break;
                 case "2":
-                    Console.WriteLine("Add new menu item (placeholder).");
+                    MenuItemPresentation.AddMenuItem();
                     break;
                 case "3":
                     Console.WriteLine("Delete menu item (placeholder).");
+                    MenuItemPresentation.DeleteMenuItem();
                     break;
             }
 
@@ -107,5 +117,3 @@ namespace RestoranApp.PL
         }
     }
 }
-
-    
