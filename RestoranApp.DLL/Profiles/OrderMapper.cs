@@ -11,6 +11,7 @@ public class OrderMapper
             TotalAmount = order.TotalAmount,
             Date = order.Date
         };
+    
     public static Order ToOrder(OrderCreateDto orderCreateDto) =>
         new Order
         {

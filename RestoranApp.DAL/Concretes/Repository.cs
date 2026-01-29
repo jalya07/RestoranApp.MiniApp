@@ -16,6 +16,7 @@ public class Repository<T>:IRepository<T> where T : BaseEntity
         this._restoranAppDbContext = _restoranAppDbContext;
         table = _restoranAppDbContext.Set<T>();
     }
+    
     public async Task<T> GetByIdAsync(int id)
     {
         return await table.FindAsync(id);

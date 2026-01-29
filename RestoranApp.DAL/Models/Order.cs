@@ -5,8 +5,7 @@ namespace RestoranApp.DAL.Models
 	{
 		public decimal TotalAmount { get; set; }
 		public DateTime Date { get; set; }
-
-        
+		
         public List<OrderItem> OrderItems { get; set; }
         public Order()
         {
