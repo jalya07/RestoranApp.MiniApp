@@ -8,6 +8,7 @@ public class OrderMapper
     public static OrderReturnDto ToOrderReturnDto(Order order) =>
         new OrderReturnDto
         {
+            Id = order.Id,
             TotalAmount = order.TotalAmount,
             Date = order.Date
         };

@@ -109,7 +109,7 @@ namespace RestoranApp.PL
                     Console.WriteLine("Search menu item by name ");
                     await MenuItemPresentation.SearchMenuItemByName();
                     break;
-                case "0. Back":
+                case "0":
                     return;
                 default:
                     Console.WriteLine("Invalid choice. Try again.");
@@ -121,7 +121,7 @@ namespace RestoranApp.PL
             
         }
 
-        private static void ShowOrderManagement()
+        private static async Task ShowOrderManagement()
         {
             Console.Clear();
             Console.WriteLine("Order management ");
@@ -140,33 +140,32 @@ namespace RestoranApp.PL
             {
                 case "1":
                     Console.WriteLine("Add new order");
-                    OrderPresentation.AddOrder();
+                    await OrderPresentation.AddOrder();
                     break;
                 case "2":
                     Console.WriteLine("Delete order");
-                    OrderPresentation.DeleteOrder();
+                    await OrderPresentation.DeleteOrder();
                     break;
                 case "3":
                     Console.WriteLine("Show all orders ");
-                    OrderPresentation.ShowAllOrders();
+                    await OrderPresentation.ShowAllOrders();
                     break;
                 case "4":
-                    Console.WriteLine("Price range management ");
-                    OrderPresentation.ShowAllOrdersByPriceRange();
+                    await OrderPresentation.ShowAllOrdersByDateRange();
                     break;
                 case "5":
-                    Console.WriteLine("Date range management ");
-                    OrderPresentation.ShowAllOrdersByDateRange();
+                    Console.WriteLine(" ");
+                    await OrderPresentation.ShowAllOrdersByPriceRange();
                     break;
                 case "6":
                     Console.WriteLine("Show orders by date ");
-                    OrderPresentation.ShowAllOrdersByDate();
+                    await OrderPresentation.ShowAllOrdersByDate();
                     break;
                 case "7":
                     Console.WriteLine("Show orders by number ");
-                    OrderPresentation.ShowAllOrdersByNumber();
+                     await OrderPresentation.ShowAllOrdersByNumber();
                     break;
-                case "0. Back":
+                case "0":
                     return;
                 default:
                     Console.WriteLine("Invalid choice. Try again.");
