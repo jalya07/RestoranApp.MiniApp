@@ -114,12 +114,14 @@ namespace RestoranApp.PL
         private static void ShowOrderManagement()
         {
             Console.Clear();
-            Console.WriteLine("Order management (placeholder)");
+            Console.WriteLine("Order management ");
             Console.WriteLine("1. Add new order");
             Console.WriteLine("2. Delete order");
-            Console.WriteLine("3. Show all orders (placeholder).");
-            Console.WriteLine("4. Date and time management ");
-            Console.WriteLine("");
+            Console.WriteLine("3. Show all orders ");
+            Console.WriteLine("4. Show orders by date range ");
+            Console.WriteLine("5. Show orders by price range ");
+            Console.WriteLine("6.Show orders by date");
+            Console.WriteLine("7.Show orders by number");
             Console.WriteLine("0. Back");
             Console.Write("Choice: ");
             var input = Console.ReadLine();
@@ -127,13 +129,37 @@ namespace RestoranApp.PL
             switch (input)
             {
                 case "1":
-                    Console.WriteLine("Showing all orders (placeholder).");
+                    Console.WriteLine("Add new order");
+                    OrderPresentation.AddOrder();
                     break;
                 case "2":
-                    Console.WriteLine("Add new order (placeholder).");
+                    Console.WriteLine("Delete order");
+                    OrderPresentation.DeleteOrder();
                     break;
                 case "3":
-                    Console.WriteLine("Delete order (placeholder).");
+                    Console.WriteLine("Show all orders ");
+                    OrderPresentation.ShowAllOrders();
+                    break;
+                case "4":
+                    Console.WriteLine("Price range management ");
+                    OrderPresentation.ShowAllOrdersByPriceRange();
+                    break;
+                case "5":
+                    Console.WriteLine("Date range management ");
+                    OrderPresentation.ShowAllOrdersByDateRange();
+                    break;
+                case "6":
+                    Console.WriteLine("Show orders by date ");
+                    OrderPresentation.ShowAllOrdersByDate();
+                    break;
+                case "7":
+                    Console.WriteLine("Show orders by number ");
+                    OrderPresentation.ShowAllOrdersByNumber();
+                    break;
+                case "0. Back":
+                    return;
+                default:
+                    Console.WriteLine("Invalid choice. Try again.");
                     break;
             }
 
