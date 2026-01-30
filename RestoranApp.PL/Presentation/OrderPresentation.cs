@@ -1,3 +1,4 @@
+using RestoranApp.BLL.Interface;
 using RestoranApp.DAL.Data;
 using RestoranApp.DAL.Models;
 
@@ -6,7 +7,13 @@ namespace RestoranApp.PL.Presentation;
 public static class OrderPresentation
 {
     public static List<Order> orders = new();
+    
+    private static IOrderService _orderService;
 
+    public static void Initialize(IOrderService orderService)
+    {
+        _orderService = orderService;
+    }
     public  static void AddOrder()
     {
         using var context = new RestoranAppDbContext();

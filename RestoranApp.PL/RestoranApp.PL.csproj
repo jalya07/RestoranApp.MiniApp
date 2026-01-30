@@ -8,7 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Fix project reference: point to the actual BLL csproj file name -->
-    <ProjectReference Include="..\RestoranApp.DLL\RestoranApp.BLL.csproj" />
+    <ProjectReference Include="..\RestoranApp.BLL\RestoranApp.BLL.csproj" />
+    <ProjectReference Include="..\RestoranApp.DAL\RestoranApp.DAL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" />
   </ItemGroup>
 </Project>

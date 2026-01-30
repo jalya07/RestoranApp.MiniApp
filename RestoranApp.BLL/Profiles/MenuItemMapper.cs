@@ -1,4 +1,5 @@
 ﻿using System;
+using AutoMapper;
 using RestoranApp.BLL.Dtos.MenuItemDto;
 using RestoranApp.DAL.Models;
 
@@ -9,6 +10,7 @@ namespace RestoranApp.BLL.Profiles
         public static MenuItemReturnDto ToMenuItemReturnDto(MenuItem menuItem) =>
             new MenuItemReturnDto
             {
+                Id = menuItem.Id,
                 Name = menuItem.Name,
                 Price = menuItem.Price,
                 Category = menuItem.Category

@@ -1,16 +1,23 @@
 using Microsoft.EntityFrameworkCore;
+using RestoranApp.BLL.Dtos.MenuItemDto;
+using RestoranApp.BLL.Interface;
 using RestoranApp.DAL.Data;
 using RestoranApp.DAL.Models;
 
 namespace RestoranApp.PL.Presentation;
 
-public static class MenuItemPresentation
+public static  class MenuItemPresentation
 {
-    public static List<MenuItem> menuItems = new();
-    // private static readonly RestoranAppDbContext _context;
-    public static void AddMenuItem()
-    {    
-        using var context = new RestoranAppDbContext();
+    // public static List<MenuItem> menuItems = new();
+    // private static readonly IMenuItemService menuItemService;
+    private static IMenuItemService _menuItemService;
+
+    public static void Initialize(IMenuItemService menuItemService)
+    {
+        _menuItemService = menuItemService; 
+    }
+    public static async Task AddMenuItem()
+    {   
         
         Console.WriteLine("Name: ");
         var name = Console.ReadLine();
@@ -27,38 +34,27 @@ public static class MenuItemPresentation
             return;
         }
         
-        menuItems.Add(new MenuItem
+        await _menuItemService.AddMenuItemAsync(new MenuItemCreateDto
         {
             Name = name,
-            Category = category,
-            Price = price
+            Price = price,
+            Category = category
         });
-        
-        context.menuItems.AddRange(menuItems);
-        context.SaveChanges();
         
         Console.WriteLine("Menu item added successfully.");
         Console.Clear();
-        
-        Console.WriteLine("Current Menu:");
-        var items = context.menuItems.ToList();
-        foreach (var item in items)
-        {
-            Console.WriteLine(
-                $"ID: {item.Id} | {item.Name} | {item.Category} | {item.Price}"
-            );
-        }
-        
         Console.WriteLine("Press Enter to continue...");
         Console.ReadLine();
     }
     
-    public static void ShowAllMenuItems()
+    public static async Task ShowAllMenuItems()
     {
-        using var context = new RestoranAppDbContext();
-
-        var items = context.menuItems.ToList();
-
+        var items = await _menuItemService.GetAllMenuItemsAsync();
+        if (!items.Any())
+        {
+            Console.WriteLine("No menu items found.");
+            return;
+        }
         Console.WriteLine("Menu Items:");
         foreach (var item in items)
         {
@@ -66,9 +62,8 @@ public static class MenuItemPresentation
         }
     }
     
-    public static void DeleteMenuItem()
+    public static async Task DeleteMenuItem()
     {
-        using var context = new RestoranAppDbContext();
         
         Console.WriteLine("Enter the ID of the menu item to delete: ");
         var idInput = Console.ReadLine();
@@ -78,99 +73,52 @@ public static class MenuItemPresentation
             Console.WriteLine("Invalid ID. Must be a number.");
             return;
         }
-        var itemToRemove = context.menuItems.FirstOrDefault(m => m.Id == id);
-        if (itemToRemove == null)
+
+        try
         {
-            Console.WriteLine("Menu item not found.");
-            return;
+            await _menuItemService.DeleteAsync(id);
+            Console.WriteLine("Menu item deleted successfully.");
         }
-        context.menuItems.Remove(itemToRemove);
-        context.SaveChanges();
-        Console.WriteLine("Menu item deleted successfully.");
-        
-        Console.Clear();
-        Console.WriteLine("Current Menu:");
-        var items = context.menuItems.ToList();
-        foreach (var item in items)
+        catch (Exception ex)
         {
-            Console.WriteLine(
-                $"ID: {item.Id} | {item.Name} | {item.Category} | {item.Price}"
-            );
+            Console.WriteLine($"Error: {ex.Message}");
         }
-        Console.WriteLine("Press Enter to continue...");
-        Console.ReadLine();
+
+        Console.WriteLine("Menu Items");
+        await ShowAllMenuItems();
         
     }
 
-    public static void ShowMenuItemsByCategory()
+    public static async Task ShowMenuItemsByCategory()
     {
-        using var context = new RestoranAppDbContext();
-
         Console.WriteLine("Enter category to filter by: ");
         var category = Console.ReadLine();
-
-        var items = context.menuItems
-            .Where(m => m.Category.ToLower().Contains(category.ToLower()))
-            .ToList();
-
+        Console.WriteLine($"Menu Items in Category '{category}':");
+        var items = await _menuItemService.GetMenuItemsByCategoryAsync(category);
         if (!items.Any())
         {
             Console.WriteLine("No items found in this category.");
+            return;
         }
-        
-        Console.WriteLine($"Menu Items in Category '{category}':");
-        
         foreach (var item in items)
         {
             Console.WriteLine($"ID: {item.Id}, Name: {item.Name}, Price: {item.Price}, Category: {item.Category}");
-        }
+        }   
         
     }
 
-    public static void AskRetryOrBack()
+    public static async Task AskRetryOrBack()
     {
         Console.WriteLine("Try again or go back? (T/B): ");
         var choice = Console.ReadLine();
         if (choice?.ToUpper() == "T")
         {
-            ShowMenuItemsByCategory();
+           await ShowMenuItemsByCategory();
         }
     }
-    public static void ShowMenuitemsSortedByPrice()
+    
+    public static async Task ShowMenuItemsByPriceRange()
     {
-        using var context = new RestoranAppDbContext();
-        Console.WriteLine("Enter menu items sorted by Price:");
-        Console.WriteLine("Low to High or High to Low (L/H): ");
-        var sortChoice = Console.ReadLine();
-        List<MenuItem> items;
-        if (sortChoice?.ToUpper() == "L")
-        {
-            items = context.menuItems
-                .OrderBy(m => m.Price)
-                .ToList();
-        }
-        else if (sortChoice?.ToUpper() == "H")
-        {
-            items = context.menuItems
-                .OrderByDescending(m => m.Price)
-                .ToList();
-        }
-        else
-        {
-            Console.WriteLine("Invalid choice. Must be L or H.");
-            return;
-        }
-        
-        Console.WriteLine("Menu Items sorted by Price:");
-        foreach (var item in items)
-        {
-            Console.WriteLine($"ID: {item.Id}, Name: {item.Name}, Price: {item.Price}, Category: {item.Category}");
-        }
-    }
-    public static void ShowMenuItemsByPriceRange()
-    {
-        using var context = new RestoranAppDbContext();
-        
         Console.WriteLine("Enter minimum price: ");
         var minPriceInput = Console.ReadLine();
         
@@ -190,9 +138,7 @@ public static class MenuItemPresentation
             return;
         }
         
-        var items = context.menuItems
-            .Where(m => m.Price >= minPrice && m.Price <= maxPrice)
-            .ToList();
+        var items = await _menuItemService.GetMenuItemsByPriceRangeAsync(minPrice, maxPrice);
         
         if (!items.Any())
         {
@@ -207,17 +153,11 @@ public static class MenuItemPresentation
         }
     }
 
-    public static void SearchMenuItemByName()
+    public static async Task SearchMenuItemByName()
     {
-        using var context = new RestoranAppDbContext();
-
         Console.WriteLine("Enter name to search for: ");
         var name = Console.ReadLine();
-
-        var items = context.menuItems
-            .Where(m => m.Name.ToLower().Contains(name.ToLower()))
-            .ToList();
-
+        var items = await _menuItemService.SearchMenuItemsByNameAsync(name);
         if (!items.Any())
         {
             Console.WriteLine("No items found with this name.");

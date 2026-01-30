@@ -1,8 +1,12 @@
 ﻿using System;
+using System.Net.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using RestoranApp.BLL.Interface;
 using RestoranApp.BLL.Service;
+using RestoranApp.DAL.Concretes;
 using RestoranApp.DAL.Data;
+using RestoranApp.DAL.Interface;
 using RestoranApp.DAL.Models;
 using RestoranApp.PL.Presentation;
 
@@ -10,14 +14,10 @@ namespace RestoranApp.PL
 {
     internal class Program
     {
-        static void Main(string[] args)
+        private static IServiceProvider _serviceProvider;
+        static async Task Main(string[] args)
         {
-            // var serviceCollection = new ServiceCollection();
-            // serviceCollection.AddDbContext<RestoranAppDbContext>(options =>
-            // {
-            //     options.UseSqlServer("Server=localhost,1433;Database=Rest" + "oranApp;User Id=sa;Password=CodeWithArjun123;TrustServerCertificate=True;");
-            // });
-
+            ConfigureServices();
             Console.WriteLine("Press Enter...");
             Console.ReadLine();
 
@@ -53,7 +53,21 @@ namespace RestoranApp.PL
             }
         }
 
-        private static void ShowMenuManagement()
+        private static void ConfigureServices()
+        {
+            var services = new ServiceCollection();
+            services.AddDbContext<RestoranAppDbContext>();
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            services.AddScoped<IMenuItemService,MenuItemService>();
+            services.AddScoped<IOrderService,OrderService>();
+            
+            _serviceProvider = services.BuildServiceProvider();
+            
+            MenuItemPresentation.Initialize(_serviceProvider.GetRequiredService<IMenuItemService>());
+            OrderPresentation.Initialize(_serviceProvider.GetRequiredService<IOrderService>());
+        }
+
+        private static async Task ShowMenuManagement()
         {
             Console.Clear();
             Console.WriteLine("Menu management (placeholder)");
@@ -61,9 +75,8 @@ namespace RestoranApp.PL
             Console.WriteLine("2. Add new menu item");
             Console.WriteLine("3. Delete menu item");
             Console.WriteLine("4. Categories management ");
-            Console.WriteLine("5.Show items sorted by price  ");
-            Console.WriteLine("6.Show items by price range");
-            Console.WriteLine("7.Search menu item by name");
+            Console.WriteLine("5.Show items by price range");
+            Console.WriteLine("6.Search menu item by name");
             Console.WriteLine("0. Back");
             Console.Write("Choice: ");
 
@@ -73,32 +86,28 @@ namespace RestoranApp.PL
             {
                 case "1":
                     Console.WriteLine("Showing all menu items ");
-                    MenuItemPresentation.ShowAllMenuItems();
+                     await MenuItemPresentation.ShowAllMenuItems();
                     break;
                 case "2":
                     Console.WriteLine("Add new menu item ");
-                    MenuItemPresentation.AddMenuItem();
+                    await MenuItemPresentation.AddMenuItem();
                     break;
                 case "3":
                     Console.WriteLine("Delete menu item ");
-                    MenuItemPresentation.DeleteMenuItem();
+                    await MenuItemPresentation.DeleteMenuItem();
                     break;
                 case "4":
                     Console.WriteLine("Categories management ");
-                    MenuItemPresentation.ShowMenuItemsByCategory();
-                    MenuItemPresentation.AskRetryOrBack();
+                   await MenuItemPresentation.ShowMenuItemsByCategory();
+                   await MenuItemPresentation.AskRetryOrBack();
                     break;
                 case "5":
-                    Console.WriteLine("Prices management ");
-                    MenuItemPresentation.ShowMenuitemsSortedByPrice();
+                    Console.WriteLine("Price range management ");
+                    await MenuItemPresentation.ShowMenuItemsByPriceRange();
                     break;
                 case "6":
-                    Console.WriteLine("Price range management ");
-                    MenuItemPresentation.ShowMenuItemsByPriceRange();
-                    break;
-                case "7":
                     Console.WriteLine("Search menu item by name ");
-                    MenuItemPresentation.SearchMenuItemByName();
+                    await MenuItemPresentation.SearchMenuItemByName();
                     break;
                 case "0. Back":
                     return;
@@ -109,6 +118,7 @@ namespace RestoranApp.PL
 
             Console.WriteLine("Press Enter to return...");
             Console.ReadLine();
+            
         }
 
         private static void ShowOrderManagement()

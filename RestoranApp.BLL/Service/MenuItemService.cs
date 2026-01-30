@@ -14,8 +14,15 @@ using RestoranApp.DAL.Models;
 
 namespace RestoranApp.BLL.Service
 {
-    public class MenuItemService(IRepository<MenuItem>_menuRepo,IMapper mapper): IMenuItemService
+    public class MenuItemService: IMenuItemService
     {
+        private readonly IRepository<MenuItem> _menuRepo;
+
+        public MenuItemService(IRepository<MenuItem> menuRepo)
+        {
+            _menuRepo = menuRepo;
+        }
+        
         public async Task<List<MenuItemReturnDto>> GetAllMenuItemsAsync() =>
             await _menuRepo.GetAll()
                 .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
@@ -53,7 +60,7 @@ namespace RestoranApp.BLL.Service
             if (string.IsNullOrWhiteSpace(category))
                 throw new Exception("Category cannot be empty");
 
-            return await _menuRepo.GetAll(m=>m.Category.Equals(category))
+            return await _menuRepo.GetAll(m=>m.Category.ToLower().Contains(category.ToLower()))
                 .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
                 .ToListAsync();
         }
@@ -75,7 +82,40 @@ namespace RestoranApp.BLL.Service
                 .Select(m=>MenuItemMapper.ToMenuItemReturnDto(m))
                 .ToListAsync();
         }
+        public async Task DeleteAsync(int id)
+        {
+            if (id <= 0)
+                throw new Exception("Id cannot be zero or negative");
+            var menuItem = await _menuRepo.GetByIdAsync(id);
+            if (menuItem == null)
+                throw new Exception($"Menu item with id {id} not found");
+            _menuRepo.Delete(menuItem);
+            await _menuRepo.SaveChangesAsync();
+        }
+
         
+
+        public Task<List<MenuItemReturnDto>> GetMenuItemsByPriceRangeAsync(decimal minPrice, decimal maxPrice)
+        {
+            if (minPrice < 0 || maxPrice < 0)
+                throw new Exception("Prices cannot be negative");
+            if (minPrice > maxPrice)
+                throw new Exception("Minimum price cannot be greater than maximum price");
+
+            return _menuRepo.GetAll(m => m.Price >= minPrice && m.Price <= maxPrice)
+                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .ToListAsync();
+        }
+
+        public Task<List<MenuItemReturnDto>> SearchMenuItemsByNameAsync(string searchTerm)
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+                throw new Exception("Search term cannot be empty");
+
+            return _menuRepo.GetAll(m => m.Name.ToLower().Contains(searchTerm.ToLower()))
+                .Select(m => MenuItemMapper.ToMenuItemReturnDto(m))
+                .ToListAsync();
+        }
     }
 
    

@@ -9,12 +9,7 @@ namespace RestoranApp.DAL.Data
 		public DbSet<MenuItem> menuItems { get; set; }
         public DbSet<OrderItem> orderItems { get; set; }
         public DbSet<Order> orders { get; set; }
-
-       //  public RestoranAppDbContext(DbContextOptions<RestoranAppDbContext> options)
-       // : base(options)
-       //  {
-       //
-       //  }
+        
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.PL", "RestoranA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.DAL", "RestoranApp.DAL\RestoranApp.DAL.csproj", "{909832CD-7FA3-46E4-8FC0-256383B1E381}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.BLL", "RestoranApp.DLL\RestoranApp.BLL.csproj", "{FEB75C54-7BD9-4217-B034-F11445AB6537}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestoranApp.BLL", "RestoranApp.BLL\RestoranApp.BLL.csproj", "{799A9C36-72D2-4E15-A461-642D371273C7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +23,10 @@ Global
 		{909832CD-7FA3-46E4-8FC0-256383B1E381}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{909832CD-7FA3-46E4-8FC0-256383B1E381}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{909832CD-7FA3-46E4-8FC0-256383B1E381}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FEB75C54-7BD9-4217-B034-F11445AB6537}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FEB75C54-7BD9-4217-B034-F11445AB6537}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FEB75C54-7BD9-4217-B034-F11445AB6537}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FEB75C54-7BD9-4217-B034-F11445AB6537}.Release|Any CPU.Build.0 = Release|Any CPU
+		{799A9C36-72D2-4E15-A461-642D371273C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{799A9C36-72D2-4E15-A461-642D371273C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{799A9C36-72D2-4E15-A461-642D371273C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{799A9C36-72D2-4E15-A461-642D371273C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

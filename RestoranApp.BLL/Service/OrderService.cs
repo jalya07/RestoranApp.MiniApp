@@ -9,8 +9,15 @@ using RestoranApp.DAL.Models;
 
 namespace RestoranApp.BLL.Service;
 
-public class OrderService(IRepository<Order> _repo,IMapper mapper): IOrderService
+public class OrderService: IOrderService
 {
+    
+    private readonly IRepository<Order> _repo;
+
+    public OrderService(IRepository<Order> orderRepo) 
+    {
+        _repo = orderRepo;
+    }
     
     public async Task<List<OrderReturnDto>> GetAllOrdersAsync()=>
        await _repo.GetAll()
@@ -58,12 +65,12 @@ public class OrderService(IRepository<Order> _repo,IMapper mapper): IOrderServic
             .ToListAsync();
     }
     
-    public async Task<List<OrderReturnDto>> GetOrderByNoAsync(int no)
+    public async Task GetOrderByNoAsync(int no)
     {
         var orders = await _repo.GetByIdAsync(no, false, "Id");
         if (no == 0)
             throw new Exception("Order number must be greater than zero.");
-        return mapper.Map<List<OrderReturnDto>>(orders);
+        
     }
     
     public async Task RemoveOrderAsync ( int id ) 

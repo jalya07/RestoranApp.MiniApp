@@ -40,7 +40,9 @@ public class Repository<T>:IRepository<T> where T : BaseEntity
     public IQueryable<T> GetAll(Expression<Func<T, bool>> predicate = null)
     {
         var query = table.AsQueryable();
-        return query.Where(predicate);
+        if (predicate != null)
+            query = query.Where(predicate);
+        return query;
         
     }
 
@@ -77,7 +79,7 @@ public class Repository<T>:IRepository<T> where T : BaseEntity
 
     public async Task AddAsync(T entity)
     {
-        table.AddAsync(entity);
+        await table.AddAsync(entity);
     }
 
     public void Delete(T entity)

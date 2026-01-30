@@ -10,6 +10,11 @@ public interface IMenuItemService
      Task<List<MenuItemReturnDto>> GetMenuItemsByCategoryAsync(string category);
      Task<List<MenuItemReturnDto>> GetMenuItemsByPriceAsync(int price);
      Task<List<MenuItemReturnDto>> GetMenuItemBySearchAsync(string search);
+     Task DeleteAsync(int id);
+     Task<List<MenuItemReturnDto>> GetMenuItemsByPriceRangeAsync(decimal minPrice, decimal maxPrice);
+     Task<List<MenuItemReturnDto>> SearchMenuItemsByNameAsync(string searchTerm);
+
+
 
 
 }
