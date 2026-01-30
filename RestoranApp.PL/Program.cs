@@ -61,7 +61,9 @@ namespace RestoranApp.PL
             Console.WriteLine("2. Add new menu item");
             Console.WriteLine("3. Delete menu item");
             Console.WriteLine("4. Categories management ");
-            Console.WriteLine("5.Prices management ");
+            Console.WriteLine("5.Show items sorted by price  ");
+            Console.WriteLine("6.Show items by price range");
+            Console.WriteLine("7.Search menu item by name");
             Console.WriteLine("0. Back");
             Console.Write("Choice: ");
 
@@ -70,15 +72,38 @@ namespace RestoranApp.PL
             switch (choise)
             {
                 case "1":
-                    Console.WriteLine("Showing all menu items (placeholder).");
+                    Console.WriteLine("Showing all menu items ");
                     MenuItemPresentation.ShowAllMenuItems();
                     break;
                 case "2":
+                    Console.WriteLine("Add new menu item ");
                     MenuItemPresentation.AddMenuItem();
                     break;
                 case "3":
-                    Console.WriteLine("Delete menu item (placeholder).");
+                    Console.WriteLine("Delete menu item ");
                     MenuItemPresentation.DeleteMenuItem();
+                    break;
+                case "4":
+                    Console.WriteLine("Categories management ");
+                    MenuItemPresentation.ShowMenuItemsByCategory();
+                    MenuItemPresentation.AskRetryOrBack();
+                    break;
+                case "5":
+                    Console.WriteLine("Prices management ");
+                    MenuItemPresentation.ShowMenuitemsSortedByPrice();
+                    break;
+                case "6":
+                    Console.WriteLine("Price range management ");
+                    MenuItemPresentation.ShowMenuItemsByPriceRange();
+                    break;
+                case "7":
+                    Console.WriteLine("Search menu item by name ");
+                    MenuItemPresentation.SearchMenuItemByName();
+                    break;
+                case "0. Back":
+                    return;
+                default:
+                    Console.WriteLine("Invalid choice. Try again.");
                     break;
             }
 
